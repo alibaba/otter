@@ -27,6 +27,7 @@ import java.util.Collection;
 import java.util.HashMap;
 import java.util.Iterator;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 
 import org.apache.commons.lang.StringUtils;
@@ -148,14 +149,14 @@ public class DdlUtils {
 
                     String convertTableName = tableName;
                     if (databaseMetaData.storesUpperCaseIdentifiers()) {
-                        metaData.setCatalog(catalogName.toUpperCase());
-                        metaData.setSchemaPattern(schemaName.toUpperCase());
-                        convertTableName = tableName.toUpperCase();
+                        metaData.setCatalog(catalogName.toUpperCase(Locale.ROOT));
+                        metaData.setSchemaPattern(schemaName.toUpperCase(Locale.ROOT));
+                        convertTableName = tableName.toUpperCase(Locale.ROOT);
                     }
                     if (databaseMetaData.storesLowerCaseIdentifiers()) {
-                        metaData.setCatalog(catalogName.toLowerCase());
-                        metaData.setSchemaPattern(schemaName.toLowerCase());
-                        convertTableName = tableName.toLowerCase();
+                        metaData.setCatalog(catalogName.toLowerCase(Locale.ROOT));
+                        metaData.setSchemaPattern(schemaName.toLowerCase(Locale.ROOT));
+                        convertTableName = tableName.toLowerCase(Locale.ROOT);
                     }
 
                     ResultSet tableData = null;
@@ -222,14 +223,14 @@ public class DdlUtils {
 
                     String convertTableName = tableNamePattern;
                     if (databaseMetaData.storesUpperCaseIdentifiers()) {
-                        metaData.setCatalog(catalogName.toUpperCase());
-                        metaData.setSchemaPattern(schemaName.toUpperCase());
-                        convertTableName = tableNamePattern.toUpperCase();
+                        metaData.setCatalog(catalogName.toUpperCase(Locale.ROOT));
+                        metaData.setSchemaPattern(schemaName.toUpperCase(Locale.ROOT));
+                        convertTableName = tableNamePattern.toUpperCase(Locale.ROOT);
                     }
                     if (databaseMetaData.storesLowerCaseIdentifiers()) {
-                        metaData.setCatalog(catalogName.toLowerCase());
-                        metaData.setSchemaPattern(schemaName.toLowerCase());
-                        convertTableName = tableNamePattern.toLowerCase();
+                        metaData.setCatalog(catalogName.toLowerCase(Locale.ROOT));
+                        metaData.setSchemaPattern(schemaName.toLowerCase(Locale.ROOT));
+                        convertTableName = tableNamePattern.toLowerCase(Locale.ROOT);
                     }
 
                     ResultSet tableData = null;
@@ -312,10 +313,10 @@ public class DdlUtils {
                     // String sName = getIdentifierName(schemaName, metaData);
                     String convertTableName = tableName;
                     if (metaData.storesUpperCaseIdentifiers()) {
-                        convertTableName = tableName.toUpperCase();
+                        convertTableName = tableName.toUpperCase(Locale.ROOT);
                     }
                     if (metaData.storesLowerCaseIdentifiers()) {
-                        convertTableName = tableName.toLowerCase();
+                        convertTableName = tableName.toLowerCase(Locale.ROOT);
                     }
                     String tName = convertTableName;
                     ps.setString(1, tName);
